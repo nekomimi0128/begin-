@@ -6,7 +6,6 @@
 <title>nekomimi0128.com — JF6GXS ねこみみの基地局</title>
 <meta name="description" content="ねこみみ（N3）の個人サイト。アマチュア無線 JF6GXS、鉄道、放送、VRChatなど。">
 <link rel="canonical" href="https://nekomimi0128.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐈</text></svg>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="nekomimi0128.com">
 <meta property="og:title" content="nekomimi0128.com — JF6GXS ねこみみの基地局">
@@ -16,467 +15,236 @@
 <meta name="twitter:site" content="@34osdev_n3">
 <meta name="twitter:title" content="nekomimi0128.com — JF6GXS ねこみみの基地局">
 <meta name="twitter:description" content="ねこみみ（N3）の個人サイト。アマチュア無線 JF6GXS、鉄道、放送、VRChatなど。">
+<meta name="google-site-verification" content="CiOw_woOIsv7M2x5PihD6U3dNQ0jjXFbaMgl9Xy1sRE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐈</text></svg>">
 <style>
   :root {
-    --bg: #23272b;
-    --panel: #282d32;
-    --line: #41484f;
-    --text: #eceff1;
-    --sub: #9aa4ac;
+    --bg: #272b2e;
+    --bg2: #22262a;
+    --panel: #1d2023;
+    --line: #3a4045;
+    --text: #f2f4f6;
+    --sub: #9aa3ab;
     --accent: #e6c87a;
-    --green: #57d977;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "BIZ UDGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
-    line-height: 1.8;
+    font-family: "BIZ UDGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  header { border-bottom: 1px solid var(--line); }
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
   .nav {
-    max-width: 920px; margin: 0 auto; padding: .8rem 1rem;
-    display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap;
+    max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
   }
-  .nav .logo { font-weight: 700; letter-spacing: .06em; color: var(--text); display: flex; align-items: center; gap: .6rem; }
-  .nav .onair {
-    font-family: var(--mono);
-    font-size: .66rem; letter-spacing: .18em; color: #10130f;
-    background: var(--green); padding: .1rem .45rem; font-weight: 700;
-  }
-  .nav nav { display: flex; gap: 1rem; font-size: .9rem; flex-wrap: wrap; }
+  .nav .logo { font-family: var(--mono); font-size: 15px; color: var(--text); }
+  .nav .logo .u { color: var(--accent); }
+  .nav nav { display: flex; gap: 22px; font-size: 13px; letter-spacing: .12em; margin-left: auto; flex-wrap: wrap; }
   .nav nav a { color: var(--sub); }
   .nav nav a:hover { color: var(--text); text-decoration: none; }
-  .nav .clock { margin-left: auto; font-family: var(--mono); font-size: .85rem; color: var(--sub); font-variant-numeric: tabular-nums; }
 
-  .hero { max-width: 920px; margin: 0 auto; padding: 4.5rem 1rem 3rem; }
-  .hero .freq {
-    font-family: var(--mono);
-    color: var(--sub); font-size: .85rem; letter-spacing: .35em; margin: 0 0 1.4rem;
-  }
-  .hero h1 {
-    font-size: clamp(2.8rem, 8vw, 4.2rem); margin: 0; line-height: 1.15; letter-spacing: .04em;
-    color: var(--text); font-weight: 700;
-  }
+  .hero { max-width: 1080px; margin: 0 auto; padding: 170px 24px 90px; }
+  .hero .freq { font-family: var(--mono); color: var(--sub); font-size: 13px; letter-spacing: .4em; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(56px, 10vw, 104px); line-height: 1.05; letter-spacing: .05em; font-weight: 700; }
   .hero .call {
-    display: inline-block; margin-top: 1.2rem;
+    display: inline-block; margin-top: 30px;
     border: 1px solid var(--accent); color: var(--accent);
-    padding: .1rem 1rem;
-    font-size: 1rem; letter-spacing: .35em; font-weight: 700;
+    padding: 4px 22px; font-size: 17px; letter-spacing: .4em; font-weight: 700;
   }
-  .hero .morse {
-    font-family: var(--mono);
-    color: var(--accent); letter-spacing: .3em; min-height: 1.6em; margin: .9rem 0 0;
+  .hero .morse { font-family: var(--mono); color: var(--accent); letter-spacing: .3em; min-height: 1.6em; margin-top: 16px; font-size: 15px; }
+  .hero .tag { color: var(--sub); margin-top: 30px; max-width: 600px; font-size: 16px; line-height: 2.1; }
+  .hero .status {
+    margin-top: 44px; font-family: var(--mono); font-size: 13px; color: var(--sub); letter-spacing: .1em;
+    border-top: 1px solid var(--line); padding-top: 18px;
+    display: flex; gap: 36px; flex-wrap: wrap;
   }
-  .hero .tag { color: var(--sub); margin: 1.4rem 0 0; max-width: 560px; }
-  .smeter {
-    max-width: 420px; margin: 2.2rem 0 0;
-    display: flex; align-items: flex-end; gap: 4px; height: 42px;
-  }
-  .smeter i { width: 12px; background: #3a4148; }
-  .smeter-label { font-family: var(--mono); color: var(--sub); font-size: .72rem; letter-spacing: .25em; margin-top: .5rem; }
+  .hero .status b { color: var(--text); font-weight: 400; }
 
-  main { max-width: 920px; margin: 0 auto; padding: 1rem 1rem 3rem; }
-  section { margin-bottom: 3.4rem; }
-  h2 {
-    font-size: 1.2rem; margin: 0 0 1.1rem; letter-spacing: .12em;
-    display: flex; align-items: center; gap: .8rem;
+  main { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
+  section { padding: 84px 0 8px; }
+  .cmdline { font-family: var(--mono); font-size: 14px; color: var(--sub); margin-bottom: 26px; }
+  .cmdline .u { color: var(--accent); }
+  .cmdline .c { color: var(--text); }
+  h2 { font-size: clamp(28px, 4.4vw, 42px); letter-spacing: .08em; font-weight: 700; line-height: 1.3; margin-bottom: 34px; }
+  h2 .en { font-family: var(--mono); font-size: 13px; letter-spacing: .34em; color: var(--accent); font-weight: 400; margin-left: 18px; vertical-align: middle; }
+  p.lead { color: #c9cfd4; max-width: 46em; line-height: 2.15; }
+
+  .acts { border-top: 1px solid var(--line); margin-top: 8px; }
+  .act { display: flex; gap: 34px; padding: 28px 4px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .act .name { font-size: 19px; font-weight: 700; letter-spacing: .08em; min-width: 9.5em; }
+  .act .name .tag { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .24em; color: var(--accent); margin-top: 4px; }
+  .act .desc { color: #c9cfd4; font-size: 15px; line-height: 2; }
+
+  .rows { border-top: 1px solid var(--line); }
+  .row {
+    display: flex; gap: 34px; padding: 26px 4px; border-bottom: 1px solid var(--line);
+    align-items: baseline; color: var(--text);
   }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  h2 .en { font-family: var(--mono); color: var(--accent); font-size: .78rem; letter-spacing: .3em; font-weight: 400; }
-  p { margin: .5rem 0; }
-  .sub { color: var(--sub); }
+  .row:hover { text-decoration: none; background: var(--bg2); }
+  .row .name { font-size: 18px; font-weight: 700; letter-spacing: .05em; min-width: 12em; }
+  .row .name .arrow { color: var(--accent); font-family: var(--mono); margin-right: 10px; }
+  .row .desc { color: var(--sub); font-size: 14px; line-height: 1.95; }
 
-  .status {
-    border: 1px solid var(--line);
-    padding: 1.1rem 1.3rem;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem 1.5rem;
-    font-size: .95rem;
+  .log { border-top: 1px solid var(--line); font-size: 15px; }
+  .log .entry { display: flex; gap: 34px; padding: 18px 4px; border-bottom: 1px solid var(--line); }
+  .log .date { font-family: var(--mono); color: var(--accent); font-size: 13px; letter-spacing: .08em; min-width: 8.5em; padding-top: 3px; }
+  .log .body { color: #c9cfd4; line-height: 1.95; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 100px; }
+  .foot { max-width: 1080px; margin: 0 auto; padding: 44px 24px 54px; display: flex; gap: 20px 48px; flex-wrap: wrap; align-items: baseline; }
+  .foot .copy { font-size: 13px; letter-spacing: .1em; color: var(--sub); margin-right: auto; }
+  .foot .teapot { font-family: var(--mono); font-size: 12px; color: var(--sub); letter-spacing: .12em; }
+  .foot .secret { font-size: 11px; color: #565e64; }
+  .foot .secret a { color: #565e64; }
+
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .rv.on { opacity: 1; transform: none; }
+  @media (max-width: 720px) {
+    .hero { padding-top: 130px; }
+    .act, .row, .log .entry { flex-direction: column; gap: 6px; }
+    .act .name, .row .name { min-width: 0; }
   }
-  .status .k { font-family: var(--mono); color: var(--sub); font-size: .75rem; letter-spacing: .12em; }
-  .status .v { font-variant-numeric: tabular-nums; }
-  .dot { display: inline-block; width: .55em; height: .55em; background: var(--green); margin-right: .4em; }
-
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-  .card { border: 1px solid var(--line); padding: 1.2rem 1.3rem; }
-  .card .icon { font-size: 1.6rem; line-height: 1; }
-  .card h3 { margin: .6rem 0 .35rem; font-size: 1.05rem; }
-  .card p { color: var(--sub); font-size: .92rem; margin: 0; }
-  .card .big { font-size: 1.3rem; color: var(--accent); letter-spacing: .12em; font-weight: 700; }
-
-  .logbook { width: 100%; border-collapse: collapse; font-size: .93rem; border: 1px solid var(--line); }
-  .logbook th, .logbook td { padding: .65rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .logbook tr:last-child td { border-bottom: none; }
-  .logbook th { font-family: var(--mono); color: var(--sub); font-size: .75rem; letter-spacing: .12em; font-weight: 400; background: var(--panel); }
-  .logbook time { font-family: var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-  .link-card { display: block; border: 1px solid var(--line); padding: 1.1rem 1.3rem; color: var(--text); }
-  .link-card:hover { border-color: var(--accent); text-decoration: none; }
-  .link-card .name { font-weight: 700; }
-  .link-card .desc { color: var(--sub); font-size: .88rem; }
-  .link-card .arr { float: right; color: var(--sub); }
-
-  .teapot-zone { text-align: center; margin: 2.4rem 0 0; }
-  .teapot-btn {
-    background: none; border: 1px solid var(--line); color: var(--sub);
-    padding: .45rem 1.3rem; font-size: .9rem; cursor: pointer; font-family: inherit;
-  }
-  .teapot-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  footer { border-top: 1px solid var(--line); padding: 1.6rem 1rem 2.2rem; text-align: center; color: var(--sub); font-size: .85rem; }
-
-  .overlay {
-    position: fixed; inset: 0; z-index: 50; display: none;
-    align-items: center; justify-content: center;
-    background: rgba(20, 23, 26, .94); padding: 1rem;
-  }
-  .overlay.open { display: flex; }
-  .panel {
-    max-width: 560px; width: 100%; text-align: center;
-    background: var(--bg); border: 1px solid var(--line);
-    padding: 3rem 1.5rem;
-  }
-  .panel .pot { font-size: 3rem; }
-  .panel .code { font-family: var(--mono); font-size: 1.05rem; letter-spacing: .25em; color: var(--sub); margin-top: .6rem; }
-  .panel .msg { font-size: 1.5rem; margin: 1rem 0 .4rem; }
-  .panel .detail { color: var(--sub); font-size: .9rem; }
-  .panel button {
-    margin-top: 1.7rem; background: none; border: 1px solid var(--line); color: var(--text);
-    padding: .45rem 1.5rem; cursor: pointer; font-family: inherit;
-  }
-  .panel button:hover { border-color: var(--accent); }
 </style>
-  <meta name="google-site-verification" content="CiOw_woOIsv7M2x5PihD6U3dNQ0jjXFbaMgl9Xy1sRE" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://nekomimi0128.com/#person",
-    "name": "ねこみみ",
-    "alternateName": [
-      "nekomimi0128",
-      "JF6GXS"
-    ],
-    "url": "https://nekomimi0128.com/",
-    "sameAs": [
-      "https://x.com/34osdev_n3",
-      "https://github.com/nekomimi0128",
-      "https://www.qrz.com/db/JF6GXS",
-      "https://vrchat.com/home/user/usr_3f74d855-126b-4d61-b309-c28ce48f1820"
-    ],
-    "memberOf": {
-      "@type": "Organization",
-      "name": "SONIC ARCHITECTS",
-      "url": "https://sonicarchitects.nekomimi0128.com/"
-    }
-  }
-  </script>
 </head>
 <body>
-
 <header>
   <div class="nav">
-    <a class="logo" href="#">nekomimi0128.com <span class="onair">ON AIR</span></a>
+    <a class="logo" href="#"><span class="u">nekomimi</span>@0128:~$</a>
     <nav>
       <a href="#about">About</a>
       <a href="#activities">Activities</a>
       <a href="#works">Works</a>
       <a href="#log">Log</a>
       <a href="#links">Links</a>
-          <a href="/radio/">RADIO</a>
+      <a href="/radio/">RADIO</a>
       <a href="/bots/">BOTS</a>
     </nav>
-    <div class="clock" id="clock">--:--:-- JST</div>
   </div>
 </header>
 
 <div class="hero">
-  <p class="freq">— CQ CQ DE JF6GXS —</p>
+  <p class="freq">430.00 MHz — FUKUOKA, JAPAN</p>
   <h1>ねこみみ</h1>
   <div><span class="call">JF6GXS</span></div>
   <p class="morse" id="morse"></p>
-  <p class="tag">アマチュア無線と鉄道と、技術あれこれの基地局。<br>ここは ねこみみ（N3）の個人サイトです。</p>
-  <div class="smeter" id="smeter" aria-hidden="true"></div>
-  <div class="smeter-label">SIGNAL — S METER</div>
+  <p class="tag">ねこみみ（N3）の個人サイト。無線で交信したり、鉄道を眺めたり、夜な夜な星空みたいな画面を作ったりしています。気の向いたときに、気の向いたものを更新します。</p>
+  <div class="status">
+    <span>STATUS <b>運用中</b></span>
+    <span>SERVER <b>I'm a teapot</b></span>
+    <span>BASE <b>福岡県・飯塚寄り</b></span>
+  </div>
 </div>
 
 <main>
-  <section>
-    <h2>運用状況 <span class="en">STATION STATUS</span></h2>
-    <div class="status">
-      <div><div class="k">STATUS</div><div class="v"><span class="dot"></span>運用中</div></div>
-      <div><div class="k">LOCAL TIME</div><div class="v" id="status-time">--:--:--</div></div>
-      <div><div class="k">VISITOR No.</div><div class="v" id="visitor">—</div></div>
-      <div><div class="k">SERVER</div><div class="v">I'm a teapot 🫖</div></div>
-    </div>
-  </section>
-
   <section id="about">
-    <h2>自己紹介 <span class="en">ABOUT</span></h2>
-    <p>ねこみみ（N3）と申します。このサイトは個人の趣味の置き場です。</p>
-    <p>無線で交信したり、鉄道を眺めたり、夜な夜な星空みたいな画面を作ったりしています。気の向いたときに、気の向いたものを更新します。</p>
+    <p class="cmdline rv"><span class="u">nekomimi</span>@0128:~$ <span class="c">cat about.txt</span></p>
+    <h2 class="rv">自己紹介<span class="en">ABOUT</span></h2>
+    <p class="lead rv">ねこみみ（N3）と申します。このサイトは個人の趣味の置き場です。アマチュア無線 JF6GXS の運用、鉄道、自作OS「34OS」の開発などを、気の向いたときに気の向いただけやっています。</p>
   </section>
 
   <section id="activities">
-    <h2>活動 <span class="en">ACTIVITIES</span></h2>
-    <div class="cards">
-      <div class="card">
-        <div class="icon">📻</div>
-        <h3>アマチュア無線</h3>
-        <p class="big">JF6GXS</p>
-        <p>コールサイン JF6GXS で運用中。交信いただいた際はよろしくお願いいたします。QSLカードの交換も歓迎です。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🚂</div>
-        <h3>鉄道</h3>
-        <p>蒸気機関車から地方鉄道まで。8620形やD60形のような、働き続けてきた車両が特に好きです。地元・福岡の鉄道にも目を光らせています。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🎙</div>
-        <h3>放送</h3>
-        <p>放送部で活動中。声を届ける仕事全般が好きです。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🥽</div>
-        <h3>VRChat</h3>
-        <p>Meta Quest 3S でスタンドアロン運用中。のんびりワールド巡りをしています。</p>
-      </div>
-      <div class="card">
-        <div class="icon">💻</div>
-        <h3>技術まわり</h3>
-        <p>自作・自己管理が基本。Linux、ネットワーク、ドメイン運用など、触っているうちに覚えるタイプです。</p>
-      </div>
-      <div class="card">
-        <div class="icon">🎵</div>
-        <h3>音楽ゲーム</h3>
-        <p>気が向いたときにプレイしています。</p>
-      </div>
+    <p class="cmdline rv"><span class="u">nekomimi</span>@0128:~$ <span class="c">ls activities/</span></p>
+    <h2 class="rv">活動<span class="en">ACTIVITIES</span></h2>
+    <div class="acts rv">
+      <div class="act"><div class="name">アマチュア無線<span class="tag">JF6GXS</span></div><div class="desc">コールサイン JF6GXS で運用中。交信いただいた際はよろしくお願いいたします。QSLカードの交換も歓迎です。</div></div>
+      <div class="act"><div class="name">鉄道<span class="tag">8620 / D60</span></div><div class="desc">蒸気機関車から地方鉄道まで。8620形やD60形のような、働き続けてきた車両が特に好きです。地元・福岡の鉄道にも目を光らせています。</div></div>
+      <div class="act"><div class="name">放送<span class="tag">ON AIR</span></div><div class="desc">放送部で活動中。声を届ける仕事全般が好きです。</div></div>
+      <div class="act"><div class="name">VRChat<span class="tag">QUEST 3S</span></div><div class="desc">Meta Quest 3S でスタンドアロン運用中。のんびりワールド巡りをしています。</div></div>
+      <div class="act"><div class="name">技術まわり<span class="tag">LINUX / NETWORK</span></div><div class="desc">自作・自己管理が基本。Linux、ネットワーク、ドメイン運用など、触っているうちに覚えるタイプです。</div></div>
+      <div class="act"><div class="name">音楽ゲーム<span class="tag">RHYTHM</span></div><div class="desc">気が向いたときにプレイしています。</div></div>
     </div>
   </section>
 
   <section id="works">
-    <h2>作ったもの <span class="en">WORKS</span></h2>
-    <div class="links">
-      <a class="link-card" href="https://japaccent.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">Japaccent.（ジャパクセント）</div>
-        <div class="desc">日本語のアクセントを、文章に自動で付けてくれる辞書ツール。みんなでアクセントを持ち寄って育てる、出典つき・承認制の辞書です。</div>
-      </a>
-      <a class="link-card" href="https://nlog.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">NLog</div>
-        <div class="desc">アマチュア無線の交信ログ管理とQSLカード作成ができるWebアプリ。記録からカードのレイアウト・印刷までブラウザで完結します。</div>
-      </a>
-      <a class="link-card" href="https://sonicarchitects.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">SONIC ARCHITECTS</div>
-        <div class="desc">飯塚のPA（音響）二人組「SONIC ARCHITECTS」の公式サイト。依頼の受付状況はサイトでお知らせしています。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/NKAI" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">NKAI</div>
-        <div class="desc">Web完結のチャットボット。ブラウザからメッセージを送るとAIが返答します。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/osewa-esolang-interpreter" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">「お世話」言語インタプリタ</div>
-        <div class="desc">日本語構文の難解プログラミング言語「お世話」のインタプリタ。ブラウザ上で動作します。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/baum-ai" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">バウムテスト心理分析ツール</div>
-        <div class="desc">描いた木の絵から心理状態を分析するバウムテストのツール。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/voiceless" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">声なき声</div>
-        <div class="desc">心の相談サイト。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/library" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">図書館スタッフ管理アプリ</div>
-        <div class="desc">図書館のスタッフ管理を行うアプリ。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/syn" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">SYN™ 学力補強テスト</div>
-        <div class="desc">学力補強テストのエントリーフォーム。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/NKNov" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">NKの書庫</div>
-        <div class="desc">小説などをしまっておく書庫サイト。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/oneshot" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">OneShot™ ニュースポータル</div>
-        <div class="desc">ニュースポータルサイト。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/hoshino-tamago-website" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">ホシノタマゴ</div>
-        <div class="desc">「Vtuberの夢を育むパートナー」を掲げるサイト。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/projectanukk" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">Project Tannuk</div>
-        <div class="desc">たぬきのプロジェクトサイト。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/petithatsumei" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">プチ発明</div>
-        <div class="desc">開場前に出しておくための特設ページ。「まもなく開場いたします」。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/nklinux" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">nklinux</div>
-        <div class="desc">GitHub Codespaces 用のデスクトップ環境（noVNC + Fluxbox、日本語入力対応）。</div>
-      </a>
-      <a class="link-card" href="https://github.com/nekomimi0128/tatata" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">Ta Ta Ta</div>
-        <div class="desc">お客様用とスタッフ用のページを持つサイト。</div>
-      </a>
-      <div class="link-card">
-        <div class="name">ショートステイSHUKUSAI関連システム</div>
-        <div class="desc">ショートステイSHUKUSAI向けに、連絡帳や保護者ポータルなどの関連システムを開発していました。</div>
-      </div>
-      <div class="link-card">
-        <div class="name">ショートステイ請求書作成システム</div>
-        <div class="desc">ショートステイSHUKUSAI専用の、Webベースの請求書作成ツール。利用者情報と利用日を入力するだけで請求書を生成できました。現在は公開を終了しています。</div>
-      </div>
+    <p class="cmdline rv"><span class="u">nekomimi</span>@0128:~$ <span class="c">ls works/</span></p>
+    <h2 class="rv">作ったもの<span class="en">WORKS</span></h2>
+    <div class="rows rv">
+      <a class="row" href="https://github.com/nekomimi0128/34OS"><span class="name"><span class="arrow">→</span>34OS</span><span class="desc">自作Linuxディストリビューション。Puppy以下の軽さとUbuntu互換を狙う、個人（共同）プロジェクト。v2.2「TopNumber」は2026年12月25日リリース。</span></a>
+      <a class="row" href="https://japaccent.nekomimi0128.com"><span class="name"><span class="arrow">→</span>Japaccent.（ジャパクセント）</span><span class="desc">日本語のアクセントを、文章に自動で付けてくれる辞書ツール。みんなでアクセントを持ち寄って育てる、出典つき・承認制の辞書です。</span></a>
+      <a class="row" href="https://nlog.nekomimi0128.com"><span class="name"><span class="arrow">→</span>NLog</span><span class="desc">アマチュア無線の交信ログ管理とQSLカード作成ができるWebアプリ。記録からカードのレイアウト・印刷までブラウザで完結します。</span></a>
+      <a class="row" href="https://sonicarchitects.nekomimi0128.com"><span class="name"><span class="arrow">→</span>SONIC ARCHITECTS</span><span class="desc">飯塚のPA（音響）二人組「SONIC ARCHITECTS」の公式サイト。依頼の受付状況はサイトでお知らせしています。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/NKAI"><span class="name"><span class="arrow">→</span>NKAI</span><span class="desc">Web完結のチャットボット。ブラウザからメッセージを送るとAIが返答します。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/osewa-esolang-interpreter"><span class="name"><span class="arrow">→</span>「お世話」言語インタプリタ</span><span class="desc">日本語構文の難解プログラミング言語「お世話」のインタプリタ。ブラウザ上で動作します。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/baum-ai"><span class="name"><span class="arrow">→</span>バウムテスト心理分析ツール</span><span class="desc">描いた木の絵から心理状態を分析するバウムテストのツール。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/voiceless"><span class="name"><span class="arrow">→</span>声なき声</span><span class="desc">心の相談サイト。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/library"><span class="name"><span class="arrow">→</span>図書館スタッフ管理アプリ</span><span class="desc">図書館のスタッフ管理を行うアプリ。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/syn"><span class="name"><span class="arrow">→</span>SYN™ 学力補強テスト</span><span class="desc">学力補強テストのエントリーフォーム。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/NKNov"><span class="name"><span class="arrow">→</span>NKの書庫</span><span class="desc">小説などをしまっておく書庫サイト。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/oneshot"><span class="name"><span class="arrow">→</span>OneShot™ ニュースポータル</span><span class="desc">ニュースポータルサイト。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/hoshino-tamago-website"><span class="name"><span class="arrow">→</span>ホシノタマゴ</span><span class="desc">「Vtuberの夢を育むパートナー」を掲げるサイト。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/projectanukk"><span class="name"><span class="arrow">→</span>Project Tannuk</span><span class="desc">たぬきのプロジェクトサイト。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/petithatsumei"><span class="name"><span class="arrow">→</span>プチ発明</span><span class="desc">開場前に出しておくための特設ページ。「まもなく開場いたします」。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/nklinux"><span class="name"><span class="arrow">→</span>nklinux</span><span class="desc">GitHub Codespaces 用のデスクトップ環境（noVNC + Fluxbox、日本語入力対応）。</span></a>
+      <a class="row" href="https://github.com/nekomimi0128/tatata"><span class="name"><span class="arrow">→</span>Ta Ta Ta</span><span class="desc">お客様用とスタッフ用のページを持つサイト。</span></a>
     </div>
   </section>
 
   <section id="log">
-    <h2>運用ログ <span class="en">LOG</span></h2>
-    <table class="logbook">
-      <tr><th>DATE</th><th>ENTRY</th></tr>
-      <tr><td><time>2026-11-23</time></td><td>サイトのデザインを刷新しました。星空とグラデーションをやめて、フラットなデザインにしました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>「作ったもの」に過去の作品群を追加しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>「作ったもの」にNLogを追加しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>「作ったもの」にSONIC ARCHITECTSを追加しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>リンクにXとVRChatを追加し、ファビコンとOGPを設定しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>リンクに電波文化祭を追加しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>「作ったもの」リストを追加しました。Japaccent は japaccent.nekomimi0128.com へ移転しました。</td></tr>
-      <tr><td><time>2026-11-11</time></td><td>サイトをリニューアルしました。</td></tr>
-      <tr><td><time>2026-11-10</time></td><td>独自ドメイン <strong>nekomimi0128.com</strong> を取得し、このサイトを開設しました。</td></tr>
-      <tr><td><time>2026-11-10</time></td><td>サイトのデザインを星空仕様に更新しました。</td></tr>
-    </table>
+    <p class="cmdline rv"><span class="u">nekomimi</span>@0128:~$ <span class="c">tail log.txt</span></p>
+    <h2 class="rv">運用ログ<span class="en">LOG</span></h2>
+    <div class="log rv">
+      <div class="entry"><div class="date">2026-11-23</div><div class="body">サイトのデザインを刷新しました。星空とグラデーションをやめて、フラットなデザインにしました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">「作ったもの」に過去の作品群を追加しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">「作ったもの」にNLogを追加しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">「作ったもの」にSONIC ARCHITECTSを追加しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">リンクにXとVRChatを追加し、ファビコンとOGPを設定しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">リンクに電波文化祭を追加しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">「作ったもの」リストを追加しました。Japaccent は japaccent.nekomimi0128.com へ移転しました。</div></div>
+      <div class="entry"><div class="date">2026-11-11</div><div class="body">サイトをリニューアルしました。</div></div>
+      <div class="entry"><div class="date">2026-11-10</div><div class="body">独自ドメイン nekomimi0128.com を取得し、このサイトを開設しました。</div></div>
+      <div class="entry"><div class="date">2026-11-10</div><div class="body">サイトのデザインを星空仕様に更新しました。</div></div>
+    </div>
   </section>
 
   <section id="links">
-    <h2>リンク <span class="en">LINKS</span></h2>
-    <div class="links">
-      <a class="link-card" href="https://github.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">GitHub</div>
-        <div class="desc">github.nekomimi0128.com — コードとバックアップの置き場</div>
-      </a>
-      <a class="link-card" href="https://qrz.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">QRZ.com — JF6GXS</div>
-        <div class="desc">qrz.nekomimi0128.com — アマチュア無線のプロフィールとログ</div>
-      </a>
-      <a class="link-card" href="https://x.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">X（旧Twitter）</div>
-        <div class="desc">x.nekomimi0128.com — 日常の投稿はこちら</div>
-      </a>
-      <a class="link-card" href="https://vrchat.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">VRChat</div>
-        <div class="desc">vrchat.nekomimi0128.com — Meta Quest 3S でスタンドアロン運用中</div>
-      </a>
-      <a class="link-card" href="https://discord.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">Discord</div>
-        <div class="desc">discord.nekomimi0128.com — @nekomimichanyo、連絡はこちらへ</div>
-      </a>
-      <a class="link-card" href="https://denpabunkasai.nekomimi0128.com" target="_blank" rel="noopener">
-        <span class="arr">→</span>
-        <div class="name">電波文化祭</div>
-        <div class="desc">denpabunkasai.nekomimi0128.com — 「電波」にまつわる文化祭イベント。第7回は 2026年11月22日（日）に埼玉県入間市で開催予定。最新情報は公式Xにて</div>
-      </a>
-    </div>
-
-    <div class="teapot-zone">
-      <button class="teapot-btn" id="teapot-btn">🫖 コーヒーを淹れる</button>
+    <p class="cmdline rv"><span class="u">nekomimi</span>@0128:~$ <span class="c">cat links.txt</span></p>
+    <h2 class="rv">リンク<span class="en">LINKS</span></h2>
+    <div class="rows rv">
+      <a class="row" href="https://github.nekomimi0128.com"><span class="name"><span class="arrow">→</span>GitHub</span><span class="desc">github.nekomimi0128.com — コードとバックアップの置き場</span></a>
+      <a class="row" href="https://qrz.nekomimi0128.com"><span class="name"><span class="arrow">→</span>QRZ.com — JF6GXS</span><span class="desc">qrz.nekomimi0128.com — アマチュア無線のプロフィールとログ</span></a>
+      <a class="row" href="https://x.nekomimi0128.com"><span class="name"><span class="arrow">→</span>X（旧Twitter）</span><span class="desc">x.nekomimi0128.com — 日常の投稿はこちら</span></a>
+      <a class="row" href="https://vrchat.nekomimi0128.com"><span class="name"><span class="arrow">→</span>VRChat</span><span class="desc">vrchat.nekomimi0128.com — Meta Quest 3S でスタンドアロン運用中</span></a>
+      <a class="row" href="https://discord.nekomimi0128.com"><span class="name"><span class="arrow">→</span>Discord</span><span class="desc">discord.nekomimi0128.com — @34osdev_n3、連絡はこちらへ</span></a>
+      <a class="row" href="https://denpabunkasai.nekomimi0128.com"><span class="name"><span class="arrow">→</span>電波文化祭</span><span class="desc">denpabunkasai.nekomimi0128.com — 「電波」にまつわる文化祭イベント。第7回は 2026年11月22日（日）に埼玉県入間市で開催予定。最新情報は公式Xにて</span></a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>© 2026 nekomimi0128 — nekomimi0128.com</p>
-  <p>HTTP 418: I'm a teapot 🫖</p>
+  <div class="foot">
+    <div class="copy">© 2026 nekomimi0128 — nekomimi0128.com</div>
+    <div class="teapot">HTTP 418: I'm a teapot</div>
+    <div class="secret"><a href="/s3cr3t/">secret backup admin area</a></div>
+  </div>
 </footer>
 
-<div class="overlay" id="overlay">
-  <div class="panel">
-    <div class="pot">🫖</div>
-    <div class="code">HTTP 418</div>
-    <div class="msg">私はティーポットです。</div>
-    <div class="detail">コーヒーを抽出できません。</div>
-    <button id="overlay-close">戻る</button>
-  </div>
-</div>
-
 <script>
-  // Sメーター風アニメーション
-  const sm = document.getElementById("smeter");
-  const bars = [];
-  for (let i = 0; i < 18; i++) { const b = document.createElement("i"); sm.appendChild(b); bars.push(b); }
-  setInterval(() => {
-    const level = .35 + Math.random() * .6;
-    bars.forEach((b, i) => {
-      const on = i / bars.length < level;
-      const h = 8 + (i / bars.length) * 32 + (on ? Math.random() * 4 : 0);
-      b.style.height = h + "px";
-      b.style.background = !on ? "#3a4148" : (i > 13 ? "#e0684e" : i > 9 ? "#e6c87a" : "#57d977");
-    });
-  }, 190);
+  (function () {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 
-  // 時計（JST）
-  function tick() {
-    const now = new Date();
-    const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
-    const p = n => String(n).padStart(2, "0");
-    const t = p(jst.getHours()) + ":" + p(jst.getMinutes()) + ":" + p(jst.getSeconds());
-    document.getElementById("clock").textContent = t + " JST";
-    document.getElementById("status-time").textContent = t + " JST";
-  }
-  tick(); setInterval(tick, 1000);
-
-  // コールサインをモールスでタイプ表示
-  const morseText = ".--- ..-. -.... --. -..- ...";
-  const morseEl = document.getElementById("morse");
-  let mi = 0;
-  (function typeMorse() {
-    if (mi <= morseText.length) {
-      morseEl.textContent = morseText.slice(0, mi++);
-      setTimeout(typeMorse, 55);
-    }
+    // morse: JF6GXS
+    var el = document.getElementById('morse');
+    var seq = '.--- ..-. -.... --. -..- ...';
+    var i = 0;
+    (function type() {
+      if (i <= seq.length) { el.textContent = seq.slice(0, i); i++; setTimeout(type, 90); }
+    })();
   })();
-
-  // 訪問者カウンター（このブラウザでの通算）
-  const key = "nekomimi0128-visits";
-  const n = (parseInt(localStorage.getItem(key) || "0", 10) || 0) + 1;
-  localStorage.setItem(key, String(n));
-  document.getElementById("visitor").textContent = "あなたはこの端末から " + n + " 回目の訪問です";
-
-  // 418
-  const overlay = document.getElementById("overlay");
-  document.getElementById("teapot-btn").addEventListener("click", () => overlay.classList.add("open"));
-  document.getElementById("overlay-close").addEventListener("click", () => overlay.classList.remove("open"));
-  overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("open"); });
 </script>
-
-<a href="/s3cr3t/" rel="nofollow" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;">secret backup admin area</a>
 </body>
 </html>
